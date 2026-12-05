@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Digital Newsroom — a student newsroom publishing and story-management prototype." />
+  <title>PulseDesk | Digital Newsroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    :root{--ink:#14213d;--muted:#68738a;--paper:#f5f7fb;--white:#fff;--red:#e63946;--line:#e6eaf1;--navy:#101c35;--green:#16845b}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    .topbar{background:var(--navy);color:#fff;padding:11px 5.5%;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.04em}
+    .live{color:#ffb4b8}.masthead{background:#fff;padding:22px 5.5% 18px;border-bottom:1px solid var(--line)}
+    .brandrow{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:800 36px "Playfair Display",serif;letter-spacing:-1.5px}.brand span{color:var(--red)}
+    .tagline{color:var(--muted);font-size:13px}.nav{display:flex;gap:23px;padding-top:19px;flex-wrap:wrap}.nav a{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none}
+    .wrap{width:min(1180px,89%);margin:28px auto}.hero{background:linear-gradient(120deg,#14213d,#263d66);color:#fff;border-radius:18px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:24px;overflow:hidden}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#ffb4b8}.hero h1{font:800 clamp(28px,4vw,43px) "Playfair Display",serif;margin:9px 0}.hero p{color:#d9e1ef;max-width:620px;line-height:1.6;margin:0}.hero-mark{font:800 75px "Playfair Display",serif;color:#ffffff20}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}.stat,.panel,.story{background:#fff;border:1px solid var(--line);border-radius:14px}.stat{padding:17px 19px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:5px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:28px 0 14px}.section-head h2{font:700 25px "Playfair Display",serif;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.8fr);gap:20px;align-items:start}.panel{padding:21px}.panel h3{margin:0 0 16px;font-size:17px}
+    label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dce2ec;border-radius:9px;font:14px "DM Sans",sans-serif;background:#fff;color:var(--ink)}textarea{min-height:95px;resize:vertical}
+    button{border:0;border-radius:9px;padding:11px 15px;background:var(--red);color:#fff;font:700 13px "DM Sans",sans-serif;cursor:pointer}button:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#edf1f7;color:var(--ink)}.danger{background:#fff0f0;color:#b4232c}.form-actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+    .status{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}.status.ok{color:var(--green)}.status.err{color:#b4232c}
+    .toolbar{display:flex;gap:9px;margin-bottom:14px}.toolbar input{flex:1}.toolbar select{max-width:150px}
+    .stories{display:grid;gap:12px}.story{padding:17px}.storytop{display:flex;justify-content:space-between;gap:12px;align-items:center}.category{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}.pill{font-size:10px;font-weight:700;border-radius:20px;padding:5px 9px;background:#fff2e8;color:#a65312}.pill.Published{background:#e8f7ef;color:#16845b}.pill.In-Review{background:#edf2ff;color:#3e5ca8}.story h3{font:700 19px "Playfair Display",serif;margin:9px 0 6px}.story p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.meta{font-size:11px;color:#8992a4;margin-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.storyactions{display:flex;gap:7px;margin-top:12px}.storyactions button{padding:7px 10px;font-size:11px}
+    .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #cbd3df;border-radius:12px;font-size:13px}.footer{text-align:center;color:#8992a4;font-size:11px;padding:35px 10px}.notice{background:#fff8e8;border:1px solid #f3dfaa;color:#795a16;border-radius:10px;padding:12px;font-size:12px;line-height:1.5;margin-top:13px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.hero-mark{display:none}.stats{grid-template-columns:1fr 1fr}.brand{font-size:30px}.toolbar{flex-direction:column}.toolbar select{max-width:none}}
+    @media(max-width:480px){.topbar{padding:10px 5%;font-size:10px}.masthead{padding:18px 5%}.wrap{width:92%}.hero{padding:23px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.panel{padding:16px}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><span><span class="live">● LIVE DESK</span> &nbsp; STUDENT NEWSROOM PROJECT</span><span id="today"></span></div>
+  <header class="masthead">
+    <div class="brandrow"><div><div class="brand">Pulse<span>Desk</span></div><div class="tagline">Ideas. Reporting. Stories that matter.</div></div><div class="tagline">DIGITAL NEWSROOM · 2026</div></div>
+    <nav class="nav"><a href="#latest">LATEST STORIES</a><a href="#submit">SUBMIT A STORY</a><a href="#about">ABOUT THE PROJECT</a></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div><div class="eyebrow">The student newsroom</div><h1>Where every story<br>finds its voice.</h1><p>Collect story pitches, manage editorial status, and keep your newsroom connected. This prototype uses Firebase Firestore for story data and EmailJS to send Gmail-connected notifications.</p></div>
+      <div class="hero-mark">PD.</div>
+    </section>
+
+    <section class="stats" aria-label="Newsroom statistics">
+      <div class="stat"><small>Total stories</small><strong id="totalCount">0</strong></div>
+      <div class="stat"><small>In review</small><strong id="reviewCount">0</strong></div>
+      <div class="stat"><small>Published</small><strong id="publishedCount">0</strong></div>
+    </section>
+
+    <div class="layout">
+      <section id="latest">
+        <div class="section-head"><div><h2>Latest newsroom stories</h2><p>Stories submitted by the editorial team</p></div></div>
+        <div class="toolbar"><input id="searchInput" type="search" placeholder="Search headlines, writers or topics…"><select id="filterStatus"><option value="All">All statuses</option><option>Submitted</option><option>In Review</option><option>Published</option></select></div>
+        <div id="storyList" class="stories"><div class="empty">Connecting to the newsroom database…</div></div>
+      </section>
+
+      <aside id="submit" class="panel">
+        <h3>Submit a story pitch</h3>
+        <form id="storyForm">
+          <label for="headline">Story headline *</label><input id="headline" required maxlength="120" placeholder="Write a clear headline">
+          <label for="author">Reporter name *</label><input id="author" required placeholder="Your name">
+          <label for="email">Reporter email *</label><input id="email" type="email" required placeholder="you@example.com">
+          <label for="category">News category</label><select id="category"><option>Campus</option><option>National</option><option>World</option><option>Business</option><option>Technology</option><option>Sports</option><option>Entertainment</option><option>Opinion</option></select>
+          <label for="summary">Story summary *</label><textarea id="summary" required maxlength="900" placeholder="Summarise the story, key facts and why it matters…"></textarea>
+          <label for="source">Source / reference link (optional)</label><input id="source" type="url" placeholder="https://">
+          <div class="form-actions"><button id="submitBtn" type="submit">Submit story</button><button class="secondary" type="reset">Clear</button></div>
+          <div id="formStatus" class="status" role="status">Connect Firebase and EmailJS using the setup guide before testing.</div>
+        </form>
+        <div class="notice"><strong>Demo note:</strong> This is a student prototype. Add your own Firebase and EmailJS configuration below before publishing. Do not put private passwords or service-account keys in this file.</div>
+      </aside>
+    </div>
+
+    <section id="about" class="panel" style="margin-top:22px">
+      <h3>About PulseDesk</h3>
+      <p style="color:var(--muted);font-size:13px;line-height:1.7;margin:0">PulseDesk is a learning prototype for a digital newsroom. Reporters can submit story pitches, the editorial team can review submissions and update their status, and a notification email can be sent when a new story is submitted. Story records are stored in Firebase Cloud Firestore.</p>
+    </section>
+  </main>
+  <footer class="footer">PulseDesk Digital Newsroom · Student External Examination Project · Built with HTML, CSS, JavaScript and Firebase</footer>
+
+  <script type="module">
+    // STEP 1: Replace the placeholder values with your Firebase web app configuration.
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
+      authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
+      projectId: "PASTE_YOUR_PROJECT_ID",
+      storageBucket: "PASTE_YOUR_PROJECT.firebasestorage.app",
+      messagingSenderId: "PASTE_YOUR_MESSAGING_SENDER_ID",
+      appId: "PASTE_YOUR_APP_ID"
+    };
+
+    // STEP 2: Replace these EmailJS values. EmailJS can use a Gmail account as its email service.
+    const EMAILJS_PUBLIC_KEY = "PASTE_EMAILJS_PUBLIC_KEY";
+    const EMAILJS_SERVICE_ID = "PASTE_EMAILJS_SERVICE_ID";
+    const EMAILJS_TEMPLATE_ID = "PASTE_EMAILJS_TEMPLATE_ID";
+
+    const $ = (id) => document.getElementById(id);
+    $("today").textContent = new Date().toLocaleDateString("en-IN",{weekday:"short",day:"2-digit",month:"short",year:"numeric"});
+    const configReady = !Object.values(firebaseConfig).some(v => v.startsWith("PASTE_"));
+    let db, storyItems = [];
+
+    if (!configReady) {
+      $("storyList").innerHTML = '<div class="empty">Firebase is not configured yet. Follow the setup steps, paste your Firebase config into this file, then reload.</div>';
+      $("formStatus").textContent = "Setup required: add your Firebase config and EmailJS IDs in the script.";
+    } else {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+        await signInAnonymously(auth);
+        const q = query(collection(db,"newsroomStories"),orderBy("createdAt","desc"));
+        onSnapshot(q, (snapshot) => {
+          storyItems = snapshot.docs.map(d => ({id:d.id,...d.data()}));
+          renderStories();
+        }, (error) => {
+          $("storyList").innerHTML = `<div class="empty">Could not load stories: ${escapeHtml(error.message)}. Check Firestore rules and database setup.</div>`;
+        });
+        $("formStatus").textContent = "Connected to Firebase. You can submit a story.";
+        $("formStatus").className = "status ok";
+      } catch (error) {
+        $("formStatus").textContent = "Connection error: " + error.message;
+        $("formStatus").className = "status err";
+      }
+    }
+
+    function escapeHtml(value="") {
+      return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+    function renderStories() {
+      const term = $("searchInput").value.toLowerCase();
+      const filter = $("filterStatus").value;
+      const visible = storyItems.filter(s => (filter==="All" || s.status===filter) && [s.headline,s.author,s.category,s.summary].join(" ").toLowerCase().includes(term));
+      $("totalCount").textContent = storyItems.length;
+      $("reviewCount").textContent = storyItems.filter(s=>s.status==="In Review").length;
+      $("publishedCount").textContent = storyItems.filter(s=>s.status==="Published").length;
+      if (!visible.length) {
+        $("storyList").innerHTML = '<div class="empty">No stories match this view yet. Submit the first story pitch.</div>';
+        return;
+      }
+      $("storyList").innerHTML = visible.map(s => `
+        <article class="story">
+          <div class="storytop"><span class="category">${escapeHtml(s.category||"News")}</span><span class="pill ${escapeHtml((s.status||"Submitted").replace(" ","-"))}">${escapeHtml(s.status||"Submitted")}</span></div>
+          <h3>${escapeHtml(s.headline)}</h3><p>${escapeHtml(s.summary)}</p>
+          <div class="meta"><span>By ${escapeHtml(s.author)} · ${escapeHtml(s.email)}</span><span>${s.createdAt?.toDate ? s.createdAt.toDate().toLocaleDateString("en-IN") : "Just now"}</span></div>
+          ${s.source ? `<div class="meta"><a href="${escapeHtml(s.source)}" target="_blank" rel="noopener">Open source reference ↗</a></div>` : ""}
+          <div class="storyactions">
+            <button class="secondary" data-action="review" data-id="${s.id}">Mark in review</button>
+            <button class="secondary" data-action="publish" data-id="${s.id}">Publish</button>
+            <button class="danger" data-action="delete" data-id="${s.id}">Delete</button>
+          </div>
+        </article>`).join("");
+    }
+
+    $("searchInput").addEventListener("input",renderStories);
+    $("filterStatus").addEventListener("change",renderStories);
+
+    $("storyForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!db) { $("formStatus").textContent="Firebase is not connected. Complete the setup first."; return; }
+      const btn = $("submitBtn"); btn.disabled = true; btn.textContent="Submitting…";
+      const story = {
+        headline:$("headline").value.trim(), author:$("author").value.trim(),
+        email:$("email").value.trim(), category:$("category").value,
+        summary:$("summary").value.trim(), source:$("source").value.trim(),
+        status:"Submitted", createdAt:serverTimestamp()
+      };
+      try {
+        const saved = await addDoc(collection(db,"newsroomStories"),story);
+        $("storyForm").reset();
+        $("formStatus").textContent="Story saved to Firebase successfully.";
+        $("formStatus").className="status ok";
+        await sendEmailNotification({...story,id:saved.id});
+      } catch(error) {
+        $("formStatus").textContent="Could not submit: "+error.message;
+        $("formStatus").className="status err";
+      } finally { btn.disabled=false; btn.textContent="Submit story"; }
+    });
+
+    async function sendEmailNotification(story) {
+      const ready = ![EMAILJS_PUBLIC_KEY,EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID].some(v=>v.startsWith("PASTE_"));
+      if (!ready) {
+        $("formStatus").textContent += " Email notification skipped: add EmailJS settings.";
+        return;
+      }
+      try {
+        emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
+        await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{
+          headline:story.headline, reporter_name:story.author, reporter_email:story.email,
+          category:story.category, summary:story.summary, source:story.source || "Not provided",
+          story_id:story.id, to_email:story.email
+        });
+        $("formStatus").textContent += " Email notification sent.";
+      } catch(error) {
+        $("formStatus").textContent += " Story saved, but email failed. Check EmailJS template/service settings.";
+      }
+    }
+
+    $("storyList").addEventListener("click", async (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button || !db) return;
+      const {action,id}=button.dataset;
+      try {
+        if(action==="delete") {
+          if(!confirm("Delete this story permanently?")) return;
+          await deleteDoc(doc(db,"newsroomStories",id));
+        } else {
+          await updateDoc(doc(db,"newsroomStories",id),{status:action==="publish"?"Published":"In Review"});
+        }
+      } catch(error) { alert("Action failed: "+error.message); }
+    });
+  </script>
+</body>
+</html>
